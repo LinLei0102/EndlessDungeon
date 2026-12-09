@@ -1,0 +1,4 @@
+node_modules/
+*.bak
+work/shots/
+.DS_Store

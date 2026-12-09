@@ -1,0 +1,10 @@
+import { boot, evaluate, shot, sleep } from './cdp.mjs';
+const c = await boot('http://127.0.0.1:8899/index.html');
+await sleep(6000);
+const title = await evaluate(c, 'document.title');
+const vis = await evaluate(c, `(() => { const t=[]; const w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while(w.nextNode()){ const s=w.currentNode.nodeValue.trim(); if(s && /[A-Za-z]/.test(s)) t.push(s);} return t.slice(0,80); })()`);
+const errs = c.events.filter(e=>e.method==='Runtime.consoleAPICalled').length;
+const p = await shot(c, '01-initial');
+console.log(JSON.stringify({ title, errs, count: vis.length, vis }, null, 1).slice(0, 3000));
+console.log('shot', p);
+c.close();

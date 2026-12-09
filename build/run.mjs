@@ -1,0 +1,10 @@
+import { boot, evaluate, shot, sleep } from './cdp.mjs';
+import fs from 'node:fs';
+const scenarioPath = process.argv[2];
+const c = await boot(process.env.URL || 'http://127.0.0.1:8899/index.html');
+await sleep(5000);
+const ctx = { c, evaluate: (e) => evaluate(c, e), shot: (n) => shot(c, n), sleep, fs, boot };
+const mod = await import(new URL(scenarioPath, import.meta.url).href);
+await mod.default(ctx);
+c.close();
+process.exit(0);

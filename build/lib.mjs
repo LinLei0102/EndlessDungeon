@@ -1,0 +1,2 @@
+export const MENUS = ['dungeon','artifact','warehouse','tower','barracks','house','bank','companion','tavern','cave','canteen','gods','pet','profile','daily-check-in','leaderboard','daily-task','achievement','gallery','statistic','shop','coupon','credits','tutorial','setting','support','contact-dev','privacy-policy','save-game','export-import'];
+export function latinWords(txt) { const o={}; const re=/[A-Za-z][A-Za-z'&.-]{1,}/g; let m; while((m=re.exec(txt))){o[m[0]]=(o[m[0]]||0)+1;} return o; }
